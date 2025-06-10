@@ -1,0 +1,25 @@
+function copyRowsLogic() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sourceSheet = ss.getSheetByName("SOURCE SHEET");
+  const targetSheet = ss.getSheetByName("DESTINATION SHEET");
+
+  const startRow = sourceSheet.getRange("N1").getValue();
+  const endRow = sourceSheet.getRange("P1").getValue();
+
+  if (isNaN(startRow) || isNaN(endRow) || startRow > endRow) {
+    throw new Error("Invalid start or end row. Make sure N1 and P1 contain valid numbers and N1 ≤ P1.");
+  }
+
+  const numRows = endRow - startRow + 1;
+  const numCols = 9;
+
+  const data = sourceSheet.getRange(startRow, 1, numRows, numCols).getValues();
+
+  const destStartRow = 2;
+  const destRange = targetSheet.getRange(destStartRow, 1, targetSheet.getMaxRows() - 1, numCols);
+  destRange.clearContent();
+
+  if (data.length > 0) {
+    targetSheet.getRange(destStartRow, 1, data.length, numCols).setValues(data);
+  }
+}
